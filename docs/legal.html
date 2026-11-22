@@ -102,7 +102,7 @@
   <h2>1. Information we process</h2>
   <h3>Account information</h3>
   <ul>
-    <li><strong>Email address and basic profile</strong> — received from your sign-in provider (Google) to create and identify your account. We never receive your provider password.</li>
+    <li><strong>Email address and basic profile</strong> — received from Sign in with Apple or Google to create and identify your account, or the email address you sign in with. We never receive your Apple or Google password. For an email account, our authentication provider stores the password only as a hash.</li>
     <li><strong>Account identifiers</strong> — internal random IDs linking your data across devices and services.</li>
     <li><strong>Authentication records</strong> — session tokens and sign-in timestamps, needed to keep you logged in securely.</li>
   </ul>
@@ -288,12 +288,12 @@
   <table>
     <thead><tr><th>Data type</th><th>What happens</th></tr></thead>
     <tbody>
-      <tr><td><strong>Account information</strong> — email address, Google profile identifier, internal account IDs, session records</td><td>Deleted</td></tr>
+      <tr><td><strong>Account information</strong> — email address, Apple or Google profile identifier, internal account IDs, session records</td><td>Deleted</td></tr>
       <tr><td><strong>Journal content</strong> — entries, moods, photos, drawings, voice-note records, tags, timestamps, including the ciphertext of end-to-end encrypted journals</td><td>Deleted — for encrypted journals this is permanent: no recovery for anyone, including the operator</td></tr>
       <tr><td><strong>Attached media files</strong> in cloud object storage</td><td>Deleted</td></tr>
       <tr><td><strong>Virtual currency balance and earning/spending records</strong></td><td>Deleted (balances have no monetary value)</td></tr>
       <tr><td><strong>Push notification tokens</strong></td><td>Deleted / invalidated</td></tr>
-      <tr><td><strong>Purchase records</strong> — transactions processed by Google Play Billing and RevenueCat</td><td>Retained as long as required for tax and accounting obligations</td></tr>
+      <tr><td><strong>Purchase records</strong> — transactions processed by Google Play Billing or the App Store, and RevenueCat</td><td>Retained as long as required for tax and accounting obligations</td></tr>
       <tr><td><strong>Backup copies</strong> — database and storage snapshots</td><td>May persist up to <strong>90 days</strong> after deletion before being overwritten</td></tr>
       <tr><td><strong>Usage analytics</strong> — pseudonymous identifiers and usage events</td><td>Deleted or anonymized per the analytics providers' standard retention windows; never linked back to a deleted account</td></tr>
     </tbody>
@@ -320,10 +320,10 @@ const APP_CONFIG = {
   effectiveDate:  "September 7, 2026",
 
   // ── Feature switches ──
-  auth:           "Google Sign-In (no passwords)",
+  auth:           "Apple, Google, or an email address and password",
   e2ee:           true,                    // end-to-end encryption present?
   virtualCurrency:{ name: "Limes", icon: "🍋" },  // set null to remove VC terms
-  subscriptions:  { store: "Google Play Billing", product: "ThymeLime Plus",
+  subscriptions:  { store: "Google Play Billing on Android and the App Store on iOS", product: "ThymeLime Plus",
                     tiers: "weekly, monthly, annual, and lifetime options" },
   analytics:      ["PostHog (US cloud)", "Firebase Analytics (Google LLC)"],
   providers: [
@@ -405,7 +405,7 @@ const APP_CONFIG = {
 
   // terms
   $('cfg-tos-service').textContent = APP_CONFIG.serviceDescription;
-  $('cfg-tos-auth').innerHTML = 'Accounts are created through ' + esc(APP_CONFIG.auth) + '. There are no in-app passwords; authentication is handled by your sign-in provider and our authentication infrastructure.';
+  $('cfg-tos-auth').innerHTML = 'You sign in with ' + esc(APP_CONFIG.auth) + '. New accounts are created with Sign in with Apple or Sign in with Google. Existing email accounts sign in with their email address and password; our authentication provider stores that password only as a hash. Apple and Google verify your identity on their side.';
   $('cfg-tos-subs').innerHTML = '<p>' + esc(APP_CONFIG.appName) + ' may offer paid subscriptions or one-time purchases (currently: ' + esc(APP_CONFIG.subscriptions.product) + ' — ' + esc(APP_CONFIG.subscriptions.tiers) + '), sold exclusively through ' + esc(APP_CONFIG.subscriptions.store) + '.</p>' +
     '<div class="callout"><strong>Auto-renewal:</strong> subscriptions renew automatically at the end of each period (unless canceled at least 24 hours before renewal through your store account settings). You can cancel anytime — access continues until the end of the paid period.</div>';
   if (APP_CONFIG.virtualCurrency) {
